@@ -1,0 +1,47 @@
+{% extends 'delivery/base.html' %}
+{% block title %}Your Cart — NatiMeal{% endblock %}
+{% block content %}
+<div class="page" style="max-width:700px">
+  <div class="page-header">
+    <h1>🛒 Your Cart</h1>
+  </div>
+
+  {% if itemList %}
+    {% for item in itemList %}
+    <div class="cart-item">
+      <img src="{{ item.picture }}" alt="{{ item.name }}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400'">
+      <div class="cart-item-info">
+        <h4>{{ item.name }}</h4>
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.2rem">
+          {% if item.vegetarian %}
+            <span class="badge badge-veg">🟢 Veg</span>
+          {% else %}
+            <span class="badge badge-nonveg">🔴 Non-Veg</span>
+          {% endif %}
+        </div>
+        <div class="price" style="margin-top:0.4rem">₹{{ item.price }}</div>
+      </div>
+      <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger btn-sm">Remove</a>
+    </div>
+    {% endfor %}
+
+    <div class="cart-total">
+      <span class="total-label">Total</span>
+      <span class="total-amount">₹{{ total_price }}</span>
+    </div>
+
+    <div style="margin-top:1rem;text-align:right">
+      <a href="{% url 'checkout' %}" class="btn btn-primary" style="padding:0.8rem 2.5rem;font-size:1rem">
+        Proceed to Checkout →
+      </a>
+    </div>
+
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">🛒</div>
+    <p>Your cart is empty.</p>
+    <a href="{% url 'customer_home' %}" class="btn btn-primary" style="margin-top:1rem">Browse Restaurants</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

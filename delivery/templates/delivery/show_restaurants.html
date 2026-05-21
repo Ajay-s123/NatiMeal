@@ -1,0 +1,55 @@
+{% extends 'delivery/base.html' %}
+{% block title %}Restaurants — NatiMeal Admin{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-header">
+    <h1>🏪 Restaurants</h1>
+    <a href="{% url 'add_restaurant' %}" class="btn btn-primary">➕ Add Restaurant</a>
+  </div>
+
+  {% if restaurantList %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Cuisine</th>
+        <th>Rating</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in restaurantList %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>
+          <div style="display:flex;align-items:center;gap:0.7rem">
+            <div style="width:45px;height:45px;border-radius:50%;border:2px solid var(--gray-200);overflow:hidden;flex-shrink:0;background:var(--orange-light);display:flex;align-items:center;justify-content:center">
+              <img src="{{ r.picture }}" alt="{{ r.name }}"
+                   style="width:100%;height:100%;object-fit:cover"
+                   onerror="this.style.display='none';this.parentElement.innerHTML='🍽'">
+            </div>
+            <strong>{{ r.name }}</strong>
+          </div>
+        </td>
+        <td>{{ r.cuisine }}</td>
+        <td><span class="rating">★ {{ r.rating }}</span></td>
+        <td>
+          <div class="td-actions">
+            <a href="{% url 'update_restaurant' r.id %}" class="btn btn-outline btn-sm">Edit</a>
+            <a href="{% url 'manage_menu' r.id %}" class="btn btn-success btn-sm">Menu</a>
+            <a href="{% url 'delete_restaurant' r.id %}" class="btn btn-danger btn-sm">Delete</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">🏪</div>
+    <p>No restaurants yet. <a href="{% url 'add_restaurant' %}" style="color:var(--orange)">Add one!</a></p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NatiMeal — Order Food Online</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      height: 100vh;
+      background: url("{% static 'delivery/BG-img6.png' %}");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .glass-card {
+      width: 440px;
+      padding: 50px 40px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 25px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      color: white;
+      text-align: center;
+    }
+
+    .brand-icon { font-size: 3.5rem; margin-bottom: 0.5rem; }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+      margin-bottom: 0.6rem;
+    }
+
+    p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-solid {
+      background: #ff6b35;
+      color: #fff;
+      border: 2px solid #ff6b35;
+    }
+    .btn-solid:hover { background: #e85520; border-color: #e85520; }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+
+    .tagline {
+      margin-top: 2rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 480px) {
+      .glass-card { width: 92%; padding: 40px 24px; }
+      h1 { font-size: 1.8rem; }
+      .btn-row { flex-direction: column; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-card">
+    <div class="brand-icon">🍽</div>
+    <h1>NatiMeal</h1>
+    <p>Discover local restaurants, explore menus,<br>and order your favourite food.</p>
+    <div class="btn-row">
+      <a href="{% url 'signin' %}" class="btn btn-solid">Sign In</a>
+      <a href="{% url 'signup' %}" class="btn btn-ghost">Create Account</a>
+    </div>
+    <div class="tagline">Fast · Fresh · Local</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends 'delivery/base.html' %}
+{% block title %}Delete Restaurant — MealMate Admin{% endblock %}
+{% block content %}
+<div class="page-sm">
+  <div class="form-card">
+    <div class="confirm-box">
+      <div style="font-size:3rem;margin-bottom:1rem">🗑️</div>
+      <h2>Delete Restaurant?</h2>
+      <p style="color:var(--gray-600);margin-top:0.5rem">
+        Are you sure you want to delete <strong>{{ restaurant.name }}</strong>?
+        This will also delete all its menu items.
+      </p>
+      <div class="confirm-btns">
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        </form>
+        <a href="{% url 'show_restaurants' %}" class="btn btn-outline">Cancel</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,188 @@
+{% extends 'delivery/base.html' %}
+{% block title %}{{ restaurant.name }} Menu — NatiMeal{% endblock %}
+{% block content %}
+<div class="page">
+
+  <div class="page-header">
+    <h1>🍽 {{ restaurant.name }}</h1>
+    <span style="color:var(--gray-600)">{{ restaurant.cuisine }} &nbsp;|&nbsp; <span class="rating">★ {{ restaurant.rating }}</span></span>
+  </div>
+
+  {% if itemList %}
+
+  <!-- Search + Filter Row -->
+  <div class="menu-controls">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="menu-search"
+             placeholder="Search for a dish or ingredient..."
+             autocomplete="off">
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="veg">🟢 Veg</button>
+      <button class="filter-btn" data-filter="nonveg">🔴 Non-Veg</button>
+    </div>
+  </div>
+
+  <div class="grid-3" id="menu-grid">
+    {% for item in itemList %}
+    <div class="card item-card"
+         data-name="{{ item.name|lower }}"
+         data-description="{{ item.description|lower }}"
+         data-veg="{{ item.vegetarian|yesno:'true,false' }}">
+      <img src="{{ item.picture }}" alt="{{ item.name }}" class="card-img"
+           onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400'">
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem">
+          <h3>{{ item.name }}</h3>
+          {% if item.vegetarian %}
+            <span class="badge badge-veg">🟢 Veg</span>
+          {% else %}
+            <span class="badge badge-nonveg">🔴 Non-Veg</span>
+          {% endif %}
+        </div>
+        <p class="desc">{{ item.description }}</p>
+        <div class="price">₹{{ item.price }}</div>
+        <a href="{% url 'add_to_cart' item.id %}" class="btn btn-primary btn-full">Add to Cart 🛒</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div id="no-results" style="display:none">
+    <div class="empty-state">
+      <div class="icon">🍽</div>
+      <p id="no-results-text"></p>
+      <p style="color:var(--gray-600);font-size:0.9rem;margin-top:0.4rem">Try a different name or change the filter</p>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">🍽</div>
+    <p>No items on this menu yet.</p>
+  </div>
+  {% endif %}
+
+</div>
+
+<style>
+  .menu-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    pointer-events: none;
+  }
+  #menu-search {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.8rem;
+    border: 2px solid var(--gray-200);
+    border-radius: 50px;
+    font-size: 1rem;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: var(--gray-800);
+  }
+  #menu-search:focus {
+    border-color: var(--orange);
+    box-shadow: 0 2px 16px rgba(255,107,53,0.18);
+  }
+  #menu-search::placeholder { color: var(--gray-600); }
+
+  .filter-btns {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .filter-btn {
+    padding: 0.55rem 1.1rem;
+    border-radius: 50px;
+    border: 2px solid var(--orange);
+    background: transparent;
+    color: var(--orange);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { background: var(--orange-light); }
+  .filter-btn.active {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  @media (max-width: 600px) {
+    .menu-controls { flex-direction: column; align-items: stretch; }
+    .filter-btns { justify-content: center; }
+  }
+</style>
+
+<script>
+  const searchInput  = document.getElementById('menu-search');
+  const filterBtns   = document.querySelectorAll('.filter-btn');
+  const cards        = document.querySelectorAll('#menu-grid .item-card');
+  const noResults    = document.getElementById('no-results');
+  const noResultsTxt = document.getElementById('no-results-text');
+
+  let activeFilter = 'all';
+
+  function applyFilters() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(function(card) {
+      const name  = card.dataset.name;
+      const desc  = card.dataset.description;
+      const isVeg = card.dataset.veg === 'true';
+
+      const matchesSearch = !query || name.includes(query) || desc.includes(query);
+      const matchesFilter =
+        activeFilter === 'all' ||
+        (activeFilter === 'veg'    &&  isVeg) ||
+        (activeFilter === 'nonveg' && !isVeg);
+
+      const show = matchesSearch && matchesFilter;
+      card.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    if (visibleCount === 0) {
+      const label = query ? '"' + searchInput.value.trim() + '"' : 'this filter';
+      noResultsTxt.textContent = 'No items found for ' + label;
+      noResults.style.display = 'block';
+    } else {
+      noResults.style.display = 'none';
+    }
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      filterBtns.forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      activeFilter = this.dataset.filter;
+      applyFilters();
+    });
+  });
+</script>
+
+{% endblock %}

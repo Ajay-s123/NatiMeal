@@ -1,0 +1,132 @@
+{% extends 'delivery/base.html' %}
+{% block title %}Home — NatiMeal{% endblock %}
+{% block content %}
+<div class="page">
+
+  <div class="page-header">
+    <h1>🏪 Restaurants Near You</h1>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="restaurant-search"
+        placeholder="Search by restaurant name or cuisine..."
+        autocomplete="off"
+      >
+    </div>
+  </div>
+
+  {% if restaurantList %}
+  <div class="grid-3" id="restaurant-grid">
+    {% for r in restaurantList %}
+    <div class="card restaurant-card"
+         data-name="{{ r.name|lower }}"
+         data-cuisine="{{ r.cuisine|lower }}">
+      <div class="r-banner">
+        <div class="r-logo-wrap">
+          <img src="{{ r.picture }}" alt="{{ r.name }}" class="r-logo"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="r-logo-fallback" style="display:none">🍽</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>{{ r.name }}</h3>
+        <div class="meta">{{ r.cuisine }} &nbsp;|&nbsp; <span class="rating">★ {{ r.rating }}</span></div>
+        <a href="{% url 'view_menu' r.id %}" class="btn btn-primary btn-full">View Menu</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- No results message (hidden by default) -->
+  <div id="no-results" style="display:none">
+    <div class="empty-state">
+      <div class="icon">🍽</div>
+      <p id="no-results-text"></p>
+      <p style="color:var(--gray-600);font-size:0.9rem;margin-top:0.4rem">Try a different name or cuisine type</p>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">🏪</div>
+    <p>No restaurants available yet. Check back soon!</p>
+  </div>
+  {% endif %}
+
+</div>
+
+<style>
+  .search-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .search-box {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    pointer-events: none;
+  }
+  #restaurant-search {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.8rem;
+    border: 2px solid var(--gray-200);
+    border-radius: 50px;
+    font-size: 1rem;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: var(--gray-800);
+  }
+  #restaurant-search:focus {
+    border-color: var(--orange);
+    box-shadow: 0 2px 16px rgba(255,107,53,0.18);
+  }
+  #restaurant-search::placeholder { color: var(--gray-600); }
+
+  @media (max-width: 600px) {
+    .search-box { max-width: 100%; }
+  }
+</style>
+
+<script>
+  const searchInput = document.getElementById('restaurant-search');
+  const cards       = document.querySelectorAll('#restaurant-grid .restaurant-card');
+  const noResults   = document.getElementById('no-results');
+  const noResultsTxt = document.getElementById('no-results-text');
+
+  searchInput.addEventListener('input', function () {
+    const query = this.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(function (card) {
+      const name    = card.dataset.name;
+      const cuisine = card.dataset.cuisine;
+      const matches = !query || name.includes(query) || cuisine.includes(query);
+      card.style.display = matches ? '' : 'none';
+      if (matches) visibleCount++;
+    });
+
+    if (query && visibleCount === 0) {
+      noResultsTxt.textContent = 'No restaurants found for "' + searchInput.value.trim() + '"';
+      noResults.style.display = 'block';
+    } else {
+      noResults.style.display = 'none';
+    }
+  });
+</script>
+
+{% endblock %}

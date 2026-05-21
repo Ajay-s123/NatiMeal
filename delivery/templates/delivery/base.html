@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}NatiMeal{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'delivery/style.css' %}">
+</head>
+<body>
+
+{% if request.session.username %}
+<nav>
+  <a class="brand" href="{% if request.session.username == 'admin' %}{% url 'admin_home' %}{% else %}{% url 'customer_home' %}{% endif %}">🍽 NatiMeal</a>
+  <div class="nav-links">
+    {% if request.session.username == 'admin' %}
+      <a href="{% url 'show_restaurants' %}">Restaurants</a>
+    {% else %}
+      <a href="{% url 'customer_home' %}">Home</a>
+      <a href="{% url 'show_cart' %}" class="cart-badge">🛒 Cart {% if cart_count %}({{ cart_count }}){% endif %}</a>
+      <a href="{% url 'order_history' %}">Orders</a>
+    {% endif %}
+    <a href="{% url 'logout' %}">Logout</a>
+  </div>
+</nav>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

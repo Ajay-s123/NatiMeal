@@ -1,0 +1,46 @@
+{% extends 'delivery/base.html' %}
+{% block title %}Order History — NatiMeal{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-header">
+    <h1>📋 Order History</h1>
+  </div>
+
+  {% if orders %}
+    {% for order in orders %}
+    <div class="order-card">
+      <div class="order-card-header">
+        <div>
+          <strong>Order #{{ order.id }}</strong>
+          <span style="color:var(--gray-600);font-size:0.85rem;margin-left:0.8rem">{{ order.created_at|date:"d M Y, H:i" }}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem">
+          <strong style="color:var(--orange)">₹{{ order.total_price }}</strong>
+          {% if order.payment_status == 'success' %}
+            <span class="badge badge-success">✓ Paid</span>
+          {% else %}
+            <span class="badge badge-pending">⏳ Pending</span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="order-card-body">
+        <ul class="order-items-list">
+          {% for item in order.items.all %}
+          <li>
+            <span>{% if item.vegetarian %}🟢{% else %}🔴{% endif %} {{ item.name }}</span>
+            <span>₹{{ item.price }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">📋</div>
+    <p>No orders yet.</p>
+    <a href="{% url 'customer_home' %}" class="btn btn-primary" style="margin-top:1rem">Start Ordering</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

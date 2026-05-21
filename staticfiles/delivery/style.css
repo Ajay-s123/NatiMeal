@@ -1,0 +1,259 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #ff6b35;
+  --orange-dark: #e85520;
+  --orange-light: #fff3ee;
+  --white: #ffffff;
+  --gray-100: #f8f9fa;
+  --gray-200: #e9ecef;
+  --gray-600: #6c757d;
+  --gray-800: #343a40;
+  --green: #28a745;
+  --red: #dc3545;
+  --shadow: 0 2px 12px rgba(0,0,0,0.10);
+  --radius: 12px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--gray-100);
+  color: var(--gray-800);
+  min-height: 100vh;
+}
+
+/* ── Navbar ── */
+nav {
+  background: var(--orange);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  box-shadow: 0 2px 8px rgba(255,107,53,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+nav .brand { color: #fff; font-size: 1.5rem; font-weight: 700; text-decoration: none; letter-spacing: 1px; }
+nav .nav-links { display: flex; gap: 1rem; align-items: center; }
+nav a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 0.95rem; padding: 0.4rem 0.8rem; border-radius: 6px; transition: background 0.2s; }
+nav a:hover { background: rgba(255,255,255,0.2); color: #fff; }
+.cart-badge {
+  background: #fff;
+  color: var(--orange);
+  font-weight: 700;
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* ── Page wrapper ── */
+.page { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+.page-sm { max-width: 480px; margin: 3rem auto; padding: 0 1rem; }
+
+/* ── Cards ── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.card-body { padding: 1.2rem; }
+.card-img { width: 100%; height: 180px; object-fit: cover; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+
+/* ── Form card ── */
+.form-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2rem; }
+.form-card h2 { color: var(--orange); margin-bottom: 1.5rem; font-size: 1.6rem; text-align: center; }
+
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--gray-600); }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+  background: var(--gray-100);
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--orange);
+  background: #fff;
+}
+.checkbox-row { display: flex; align-items: center; gap: 0.5rem; }
+.checkbox-row input { width: auto; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.2s;
+  text-align: center;
+}
+.btn-primary { background: var(--orange); color: #fff; }
+.btn-primary:hover { background: var(--orange-dark); }
+.btn-outline { background: transparent; border: 2px solid var(--orange); color: var(--orange); }
+.btn-outline:hover { background: var(--orange); color: #fff; }
+.btn-danger { background: var(--red); color: #fff; }
+.btn-danger:hover { background: #b02a37; }
+.btn-success { background: var(--green); color: #fff; }
+.btn-success:hover { background: #1e7e34; }
+.btn-sm { padding: 0.35rem 0.8rem; font-size: 0.85rem; }
+.btn-full { width: 100%; display: block; }
+
+/* ── Badges ── */
+.badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+.badge-veg { background: #d4edda; color: var(--green); }
+.badge-nonveg { background: #f8d7da; color: var(--red); }
+.badge-success { background: #d4edda; color: var(--green); }
+.badge-pending { background: #fff3cd; color: #856404; }
+
+/* ── Alerts ── */
+.alert { padding: 0.8rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.9rem; }
+.alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+
+/* ── Table ── */
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+th { background: var(--orange); color: #fff; padding: 0.9rem 1rem; text-align: left; font-size: 0.9rem; }
+td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--gray-200); font-size: 0.9rem; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--orange-light); }
+.td-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* ── Page header ── */
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+.page-header h1 { font-size: 1.6rem; color: var(--gray-800); }
+
+/* ── Restaurant card ── */
+.restaurant-card .card-body h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+.restaurant-card .meta { color: var(--gray-600); font-size: 0.85rem; margin-bottom: 0.8rem; }
+.rating { color: var(--orange); font-weight: 700; }
+
+.r-banner {
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+  height: 90px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0;
+  position: relative;
+}
+.r-logo-wrap {
+  position: absolute;
+  bottom: -30px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.r-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.r-logo-fallback {
+  font-size: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+.restaurant-card .card-body {
+  padding-top: 2.4rem;
+  text-align: center;
+}
+.restaurant-card .card-body h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+.restaurant-card .meta { color: var(--gray-600); font-size: 0.85rem; margin-bottom: 0.8rem; }
+
+/* ── Item card ── */
+.item-card .card-img { height: 160px; }
+.item-card .card-body h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.item-card .desc { color: var(--gray-600); font-size: 0.85rem; margin-bottom: 0.5rem; }
+.item-card .price { font-size: 1.1rem; font-weight: 700; color: var(--orange); margin-bottom: 0.8rem; }
+
+/* ── Cart ── */
+.cart-item { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 0.8rem; }
+.cart-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 1rem; margin-bottom: 0.2rem; }
+.cart-item-info .price { color: var(--orange); font-weight: 700; }
+.cart-total { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem 1.5rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.cart-total .total-label { font-size: 1.2rem; font-weight: 700; }
+.cart-total .total-amount { font-size: 1.5rem; font-weight: 700; color: var(--orange); }
+
+/* ── Auth background ── */
+.auth-bg {
+  min-height: 100vh;
+  background: url('/static/delivery/BG-img3.jpg') center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.auth-bg .page-sm {
+  margin: 0;
+  width: 100%;
+  max-width: 480px;
+}
+.auth-bg .form-card {
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(6px);
+}
+
+/* ── Landing ── */
+.hero { background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%); color: #fff; text-align: center; padding: 5rem 2rem; }
+.hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem; }
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.hero .btn-white { background: #fff; color: var(--orange); font-weight: 700; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; }
+.hero .btn-white:hover { background: var(--orange-light); }
+.hero .btn-ghost { border: 2px solid #fff; color: #fff; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; }
+.hero .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+
+/* ── Order history ── */
+.order-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 1.2rem; overflow: hidden; }
+.order-card-header { background: var(--orange-light); padding: 0.9rem 1.2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; border-bottom: 1px solid var(--gray-200); }
+.order-card-body { padding: 1rem 1.2rem; }
+.order-items-list { list-style: none; }
+.order-items-list li { padding: 0.4rem 0; border-bottom: 1px solid var(--gray-200); font-size: 0.9rem; display: flex; justify-content: space-between; }
+.order-items-list li:last-child { border-bottom: none; }
+
+/* ── Success page ── */
+.success-box { text-align: center; padding: 3rem 2rem; }
+.success-icon { font-size: 4rem; margin-bottom: 1rem; }
+.success-box h2 { color: var(--green); font-size: 1.8rem; margin-bottom: 0.5rem; }
+
+/* ── Confirmation delete ── */
+.confirm-box { text-align: center; padding: 2rem; }
+.confirm-box h2 { margin-bottom: 1rem; }
+.confirm-btns { display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+
+/* ── Empty state ── */
+.empty-state { text-align: center; padding: 4rem 2rem; color: var(--gray-600); }
+.empty-state .icon { font-size: 3rem; margin-bottom: 1rem; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  nav { padding: 0 1rem; }
+  .hero h1 { font-size: 2rem; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  table { font-size: 0.8rem; }
+  td, th { padding: 0.6rem 0.5rem; }
+}

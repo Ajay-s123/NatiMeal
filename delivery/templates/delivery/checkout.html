@@ -1,0 +1,83 @@
+{% extends 'delivery/base.html' %}
+{% block title %}Checkout — NatiMeal{% endblock %}
+{% block content %}
+<div class="page" style="max-width:700px">
+  <div class="page-header">
+    <h1>💳 Checkout</h1>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem">
+    <div class="card-body">
+      <h3 style="margin-bottom:1rem;color:var(--gray-600)">Order Summary</h3>
+      {% for item in cart_items %}
+      <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--gray-200)">
+        <span>{% if item.vegetarian %}🟢{% else %}🔴{% endif %} {{ item.name }}</span>
+        <strong>₹{{ item.price }}</strong>
+      </div>
+      {% endfor %}
+      <div style="display:flex;justify-content:space-between;padding:1rem 0 0;font-size:1.2rem;font-weight:700">
+        <span>Total</span>
+        <span style="color:var(--orange)">₹{{ total_price }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="text-align:center;padding:2rem">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem">🔒</div>
+      <h3 style="margin-bottom:0.5rem">Secure Payment via Razorpay</h3>
+      <p style="color:var(--gray-600);margin-bottom:0.5rem">Click below to pay ₹{{ total_price }} securely</p>
+
+      <div id="pay-error" class="alert alert-error" style="display:none"></div>
+
+      <!-- Hidden form submitted by JS after Razorpay success -->
+      <form method="post" action="{% url 'payment_success' %}" id="payment-form">
+        {% csrf_token %}
+        <input type="hidden" name="razorpay_order_id" id="rzp_order_id">
+        <input type="hidden" name="razorpay_payment_id" id="rzp_payment_id">
+        <input type="hidden" name="razorpay_signature" id="rzp_signature">
+        <input type="hidden" name="username" value="{{ request.session.username }}">
+      </form>
+
+      <button id="pay-btn" class="btn btn-primary" style="padding:0.9rem 3rem;font-size:1.1rem">
+        Pay ₹{{ total_price }} →
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  document.getElementById('pay-btn').onclick = function () {
+    var options = {
+      key: '{{ razorpay_key_id }}',
+      amount: '{{ amount_paise }}',
+      currency: 'INR',
+      name: 'NatiMeal',
+      description: 'Food Order Payment',
+      order_id: '{{ razorpay_order_id }}',
+      handler: function (response) {
+        document.getElementById('rzp_order_id').value   = response.razorpay_order_id;
+        document.getElementById('rzp_payment_id').value = response.razorpay_payment_id;
+        document.getElementById('rzp_signature').value  = response.razorpay_signature;
+        document.getElementById('payment-form').submit();
+      },
+      prefill: { name: '{{ request.session.username }}' },
+      theme: { color: '#ff6b35' },
+      modal: {
+        ondismiss: function () {
+          // do nothing on close, stay on checkout page
+        }
+      }
+    };
+    var rzp = new Razorpay(options);
+    rzp.on('payment.failed', function (response) {
+      var errDiv = document.getElementById('pay-error');
+      errDiv.textContent = '⚠️ Payment failed: ' + response.error.description;
+      errDiv.style.display = 'block';
+      window.scrollTo(0, errDiv.offsetTop - 20);
+    });
+    rzp.open();
+  };
+</script>
+{% endblock %}
